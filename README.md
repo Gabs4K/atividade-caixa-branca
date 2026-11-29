@@ -286,6 +286,12 @@ Também existe uma limitação na operação de saída: o arquivo de estoque é 
 
 A complexidade ciclomática deve ser comparada com os valores calculados para os métodos original e revisado. A melhoria da qualidade não exige necessariamente a redução desse valor, pois validações e tratamentos adicionais podem introduzir novos caminhos de execução.
 
+## 8.5. Evidência dos testes do código revisado
+
+A imagem apresenta o resultado da execução dos testes após as correções implementadas. Os 15 casos de teste foram aprovados, sem reprovações.
+
+![Resultado dos testes do código revisado](evidencias/resultado_revisado.png)
+
 ---
 # 9. Limitações
 ---
