@@ -302,7 +302,7 @@ A revisão melhorou a validação das entradas, o tratamento de erros, a organiz
 
 Também existe uma limitação na operação de saída: o arquivo de estoque é atualizado antes do registro da movimentação. Caso a gravação da movimentação falhe após a atualização do estoque, os arquivos podem ficar inconsistentes. Esse cenário deve ser considerado em futuras melhorias.
 
-A complexidade ciclomática deve ser comparada com os valores calculados para os métodos original e revisado. A melhoria da qualidade não exige necessariamente a redução desse valor, pois validações e tratamentos adicionais podem introduzir novos caminhos de execução.
+A complexidade ciclomática pode sofrer alterações na versão revisada, pois as validações e os tratamentos adicionais podem introduzir novos caminhos de execução.
 
 ## 8.5. Evidência dos testes do código revisado
 
