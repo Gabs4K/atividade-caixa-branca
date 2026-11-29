@@ -314,5 +314,21 @@ Na execução dos testes do código original, houve um problema de preparação 
 Apesar das melhorias, permanece uma limitação: se a atualização do estoque for concluída e a gravação da movimentação falhar em seguida, os dois arquivos podem ficar inconsistentes. Esse cenário requer testes específicos e uma estratégia de recuperação ou consistência entre as operações.
 
 ---
-
 # 10. Conclusão e referências
+---
+
+## 10.1. Conclusão
+
+A realização deste trabalho permitiu analisar a qualidade do código legado da classe `EstoqueArquivo`, identificar problemas por meio da análise estática e modelar o fluxo de controle dos métodos `consultarQuantidade()` e `registrarSaida()`.
+
+A análise do código original identificou problemas relacionados à validação de entradas, ao tratamento de exceções, à leitura de registros CSV e à atualização da quantidade disponível no estoque. Esses problemas foram avaliados e utilizados como base para as correções implementadas na versão revisada.
+
+A modelagem dos fluxos permitiu calcular a complexidade ciclomática e definir caminhos básicos independentes para os dois métodos analisados. Os casos de teste foram utilizados para verificar comportamentos normais, condições de limite e situações de erro.
+
+Na versão revisada, foram implementadas melhorias na validação dos dados, no tratamento de arquivos, na atualização do estoque e na documentação do código. Nos testes executados, os 15 casos da versão revisada foram aprovados.
+
+Conclui-se que a revisão melhorou a confiabilidade e a legibilidade da implementação nos cenários avaliados. Entretanto, permanece a limitação relacionada à possibilidade de inconsistência entre o arquivo de estoque e o arquivo de movimentações caso ocorra uma falha durante o registro após a atualização do estoque. Portanto, essa situação deve ser considerada em futuras melhorias.
+
+## 10.2. Referências
+
+Não foram utilizadas referências bibliográficas externas. A análise foi baseada no código-fonte fornecido para a atividade, nos testes realizados e nas orientações do enunciado da disciplina.
