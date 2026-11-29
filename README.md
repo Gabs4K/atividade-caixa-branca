@@ -178,83 +178,64 @@ Os caminhos apresentados descrevem o comportamento do código original, sem pres
 
 Na seção 7, serão apresentados os casos de teste, os resultados esperados e observados, as evidências disponíveis e as estratégias de simulação adequadas para os caminhos que dependem de condições externas difíceis de induzir.
 ---
-
 # 7. Matriz de casos de teste e resultados
 ---
-# 7. Matriz de casos de teste e resultados
-
 ## 7.1. Matriz de casos de teste
 
-Os casos de teste foram definidos com base nos métodos `consultarQuantidade()` e `registrarSaida()` da classe original `EstoqueArquivo`. A bateria foi executada no Eclipse, contemplando consultas, registro de movimentações, valores limites e entradas inválidas.
+Os casos de teste foram elaborados para verificar os métodos `consultarQuantidade()` e `registrarSaida()`, abrangendo cenários normais, limites, erros e entradas inválidas.
 
+Os testes foram executados no código original no Eclipse. A evidência da execução está registrada em `evidencias/resultado_original.png`.
 
+A tabela apresenta os identificadores dos testes, os métodos avaliados, os caminhos exercitados, as entradas, as pré-condições, os resultados esperados e observados e as respectivas evidências.
 
-Os resultados observados foram registrados a partir da saída real do Console. Os testes que identificaram comportamentos inadequados são considerados falhas em relação aos critérios esperados. Quando a preparação do cenário impede a verificação do comportamento do método, essa limitação é identificada separadamente.
+| ID | Método | Caminho(s) coberto(s) | Entrada | Pré-condição | Resultado esperado | Resultado observado | Evidência |
+|---|---|---|---|---|---|---|---|
+| CT01 | `consultarQuantidade()` | Arquivo vazio | Arquivo sem registros | `estoque.csv` vazio | Retornar 0 | Passou | `resultado_original.png` |
+| CT02 | `consultarQuantidade()` | Produto encontrado | Código existente | Produto cadastrado no arquivo | Retornar a quantidade cadastrada | Passou | `resultado_original.png` |
+| CT03 | `consultarQuantidade()` | Busca até a última linha | Código do último produto | Produto na última linha do arquivo | Retornar a quantidade correta | Passou | `resultado_original.png` |
+| CT04 | `consultarQuantidade()` | Produto não encontrado | Código inexistente | Arquivo disponível | Retornar 0 | Passou | `resultado_original.png` |
+| CT05 | `registrarSaida()` | Saída válida | Código existente e quantidade válida | Quantidade solicitada disponível | Registrar a saída e retornar `true` | Passou | `resultado_original.png` |
+| CT06 | `registrarSaida()` | Saída igual ao estoque | Quantidade igual à disponível | Produto cadastrado | Aceitar a saída e retornar `true` | Passou | `resultado_original.png` |
+| CT07 | `registrarSaida()` | Saída maior que o estoque | Quantidade superior à disponível | Produto cadastrado | Recusar a saída e retornar `false` | Passou | `resultado_original.png` |
+| CT08 | `registrarSaida()` | Quantidade zero | Quantidade igual a zero | Produto cadastrado | Recusar a saída | Falhou; a quantidade zero foi aceita | `resultado_original.png` |
+| CT09 | `registrarSaida()` | Quantidade negativa | Quantidade negativa | Produto cadastrado | Recusar a saída | Falhou; a quantidade negativa foi aceita | `resultado_original.png` |
+| CT10 | `consultarQuantidade()` | Código vazio | String vazia | Arquivo disponível | Retornar 0 | Passou; retornou 0, sem comprovar validação específica para código vazio | `resultado_original.png` |
+| CT11 | `consultarQuantidade()` | Código nulo | `null` | Arquivo disponível | Tratar a entrada sem interromper a execução | Passou | `resultado_original.png` |
+| CT12 | `registrarSaida()` | Registro e atualização do estoque | Código existente e saída válida | Produto cadastrado e estoque inicial conhecido | Registrar a saída e atualizar a quantidade em `estoque.csv` | Falhou; a movimentação foi registrada, mas o estoque não foi atualizado | `resultado_original.png` |
+| CT13 | `consultarQuantidade()` | Arquivo ausente | Arquivo removido ou inexistente | Preparação exige remover `estoque.csv` | Tratar a ausência do arquivo | Inconclusivo; não foi possível remover `estoque.csv`, então o método não foi efetivamente testado nesse cenário | `resultado_original.png` |
+| CT14 | `consultarQuantidade()` | Linha CSV malformada | Linha sem a coluna de quantidade | Arquivo contém registro incompleto | Tratar o registro inválido sem interromper a execução | Falhou; ocorreu `ArrayIndexOutOfBoundsException` | `resultado_original.png` |
+| CT15 | `consultarQuantidade()` | Quantidade não numérica | Quantidade `"abc"` | Arquivo contém valor não numérico | Tratar o valor inválido sem interromper a execução | Falhou; ocorreu `NumberFormatException` | `resultado_original.png` |
 
-| ID   | Método                                       | Caminho(s) coberto(s)      | Entrada                                                      | Pré-condição                                      | Resultado esperado                                                    | Resultado observado (Original)                                                                                 | Situação      | Evidência   |
-| ---- | -------------------------------------------- | -------------------------- | ------------------------------------------------------------ | ------------------------------------------------- | --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ------------- | ----------- |
-| CT01 | `consultarQuantidade()`                      | CQ-C1                      | `codigo = "P01"`                                             | Arquivo vazio.                                    | Retornar `0`.                                                         | Retornou `0`.                                                                                                  | Passou        | A registrar |
-| CT02 | `consultarQuantidade()`                      | CQ-C5                      | `codigo = "P01"`                                             | Arquivo contém `P01;10` e `P02;25`.               | Retornar `10`.                                                        | Retornou `10`.                                                                                                 | Passou        | A registrar |
-| CT03 | `consultarQuantidade()`                      | CQ-C5                      | `codigo = "P03"`                                             | Arquivo contém `P01;10`, `P02;25` e `P03;8`.      | Retornar `8`.                                                         | Retornou `8`.                                                                                                  | Passou        | A registrar |
-| CT04 | `consultarQuantidade()`                      | CQ-C4                      | `codigo = "P99"`                                             | Arquivo contém `P01;10` e `P02;25`.               | Retornar `0`.                                                         | Retornou `0`.                                                                                                  | Passou        | A registrar |
-| CT05 | `registrarSaida()`                           | RS-C2                      | `codigo = "P01"`, `quantidade = 4`                           | Estoque disponível igual a `10`.                  | Retornar `true` e atualizar `ultimaMovimentacao` para `"P01"`.        | Retornou `true` e atualizou a última movimentação.                                                             | Passou        | A registrar |
-| CT06 | `registrarSaida()`                           | RS-C2                      | `codigo = "P01"`, `quantidade = 10`                          | Estoque disponível igual a `10`.                  | Retornar `true`.                                                      | Retornou `true`.                                                                                               | Passou        | A registrar |
-| CT07 | `registrarSaida()`                           | RS-C1                      | `codigo = "P01"`, `quantidade = 11`                          | Estoque disponível igual a `10`.                  | Retornar `false`.                                                     | Retornou `false`.                                                                                              | Passou        | A registrar |
-| CT08 | `registrarSaida()`                           | RS-C2                      | `codigo = "P01"`, `quantidade = 0`                           | Estoque disponível igual a `10`.                  | Rejeitar a quantidade zero.                                           | O método aceitou a saída.                                                                                      | Falhou        | A registrar |
-| CT09 | `registrarSaida()`                           | RS-C2                      | `codigo = "P01"`, `quantidade = -5`                          | Estoque disponível igual a `10`.                  | Rejeitar a quantidade negativa.                                       | O método aceitou a saída.                                                                                      | Falhou        | A registrar |
-| CT10 | `consultarQuantidade()`                      | CQ-C4                      | `codigo = ""`                                                | Arquivo contém `P01;10`.                          | Retornar `0`, pois não há correspondência.                            | Retornou `0`.                                                                                                  | Passou        | A registrar |
-| CT11 | `consultarQuantidade()`                      | CQ-C4                      | `codigo = null`                                              | Arquivo contém `P01;10`.                          | Retornar `0`, pois não há correspondência.                            | Retornou `0`.                                                                                                  | Passou        | A registrar |
-| CT12 | `registrarSaida()` e `consultarQuantidade()` | RS-C2, seguida de consulta | Registrar saída de `4` para `P01`, com estoque inicial `10`. | Arquivo contém `P01;10`.                          | Após a saída, consultar o estoque e obter `6`.                        | A saída foi registrada, mas a consulta continuou retornando `10`.                                              | Falhou        | A registrar |
-| CT13 | `consultarQuantidade()`                      | CQ-C2, planejado           | `codigo = "P01"`                                             | O arquivo deveria ser removido antes da consulta. | Consultar sem o arquivo e verificar o tratamento da falha de leitura. | A preparação falhou porque não foi possível remover `estoque.csv`; o comportamento do método não foi validado. | Não concluído | A registrar |
-| CT14 | `consultarQuantidade()`                      | Entrada malformada         | Arquivo contém `P01`, sem a coluna de quantidade.            | Arquivo acessível com linha malformada.           | Tratar a linha inválida sem lançar exceção inesperada.                | Lançou `ArrayIndexOutOfBoundsException`: índice `1` fora dos limites.                                          | Falhou        | A registrar |
-| CT15 | `consultarQuantidade()`                      | Entrada inválida           | Arquivo contém `P01;abc`.                                    | Arquivo acessível com quantidade não numérica.    | Tratar a quantidade inválida sem lançar exceção inesperada.           | Lançou `NumberFormatException` para o valor `abc`.                                                             | Falhou        | A registrar |
+## 7.2. Estratégias de simulação e limitações
 
-### Observações sobre os resultados
+Os testes foram executados no Eclipse utilizando arquivos para simular as situações de consulta e registro de saídas. O arquivo `estoque.csv` foi utilizado para representar os produtos e suas quantidades, enquanto `movimentacoes.txt` foi utilizado para registrar as saídas.
 
-1. A execução registrou 15 casos, com 9 aprovados e 6 contabilizados como falhas pelo mecanismo de teste. Os casos CT10 e CT11 foram aprovados porque o método retornou `0`, conforme esperado nos testes executados. Esse resultado não comprova a existência de validação explícita dos parâmetros.
-2. O CT13 não concluiu a verificação pretendida. A falha ocorreu durante a preparação do cenário, antes de avaliar o comportamento do método diante de um arquivo ausente.
-3. Os CT08 e CT09 demonstraram que o método aceita quantidades iguais a zero e negativas, contrariando os critérios definidos para os testes.
-4. O CT12 demonstrou que o registro da saída não atualiza o arquivo `estoque.csv`; por isso, uma consulta posterior continua retornando a quantidade anterior.
-5. Os CT14 e CT15 demonstraram que determinadas entradas inválidas podem provocar exceções não tratadas pelo código original.
-6. Os resultados foram obtidos com a classe original. A versão revisada deverá ser testada separadamente para permitir a comparação.
+Foram simulados cenários como arquivo vazio, produto existente ou inexistente, quantidades válidas e inválidas, códigos vazios ou nulos e linhas CSV malformadas.
 
-As evidências deverão ser adicionadas ao repositório após a criação dos arquivos correspondentes. Os campos da coluna de evidência estão pendentes até que as capturas ou os registros sejam efetivamente salvos.
+O teste CT13 não conseguiu concluir a preparação do cenário de arquivo ausente, pois ocorreu uma exceção ao tentar remover `estoque.csv`. Dessa forma, o comportamento do método quando o arquivo não existe não foi validado nesse teste.
 
-## 7.2. Caminhos difíceis de reproduzir e estratégias de simulação
+Outra limitação é que a manipulação direta dos arquivos dificulta simular algumas falhas de entrada e saída de forma isolada. Uma futura melhoria seria separar as operações com arquivos das regras de negócio, facilitando a realização dos testes.
 
-Alguns caminhos dependem de falhas do sistema de arquivos e não foram reproduzidos pela bateria inicial. Esses cenários deverão ser executados separadamente e identificados como simulados quando houver substituição de dependências reais.
+## 7.3. Análise dos resultados
 
-| ID planejado | Método                  | Cenário                                     | Estratégia                                                                                                                              | Situação |
-| ------------ | ----------------------- | ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | -------- |
-| CT16         | `consultarQuantidade()` | Falha ao abrir `estoque.csv` (CQ-C2).       | Executar em um diretório de teste sem o arquivo, garantindo que o caminho relativo utilizado pela aplicação aponte para esse diretório. | Pendente |
-| CT17         | `consultarQuantidade()` | Falha durante `readLine()` (CQ-C3).         | Utilizar um leitor substituto que lance `IOException` durante a leitura.                                                                | Pendente |
-| CT18         | `registrarSaida()`      | Falha ao abrir `movimentacoes.txt` (RS-C3). | Injetar um componente de escrita substituto ou preparar um ambiente controlado que provoque a falha de abertura.                        | Pendente |
-| CT19         | `registrarSaida()`      | Falha durante a gravação (RS-C4).           | Utilizar um escritor substituto que lance `IOException` durante a operação de escrita.                                                  | Pendente |
+Foram planejados 15 casos de teste. Conforme o resumo do console, 9 passaram e 6 foram marcados como falha. Entretanto, dessas 6 falhas, 5 representam problemas identificados no comportamento do código e 1 (CT13) corresponde a uma falha na preparação do cenário, sendo classificada como inconclusiva para a avaliação funcional do método.
 
-Um *test double* é um componente substituto empregado para reproduzir comportamentos específicos de uma dependência. Para facilitar esses testes, a implementação pode ser refatorada para receber leitores e escritores por injeção de dependência.
+Os resultados evidenciaram os seguintes problemas no código original:
 
+- **CT08 e CT09:** o método aceitou quantidades zero e negativas.
+- **CT12:** a saída foi registrada em `movimentacoes.txt`, mas a quantidade em `estoque.csv` não foi atualizada.
+- **CT14:** uma linha CSV malformada provocou `ArrayIndexOutOfBoundsException`.
+- **CT15:** uma quantidade não numérica provocou `NumberFormatException`.
 
+O CT13 não foi considerado uma falha funcional do método, pois o programa de testes não conseguiu remover `estoque.csv` durante a preparação do cenário. Portanto, o comportamento do método diante de um arquivo ausente não foi efetivamente testado.
 
-Na versão original, os leitores e escritores são criados diretamente dentro dos métodos. Por isso, simular falhas específicas durante a leitura ou a gravação requer uma estratégia adicional, como a refatoração da versão revisada ou o uso de um ambiente de teste controlado.
+Os testes demonstram a necessidade de validar as quantidades informadas, tratar dados CSV inválidos, atualizar o estoque após uma saída e melhorar o tratamento de erros relacionados aos arquivos.
 
+## 7.4. Registro das evidências
 
+A execução dos testes do código original foi registrada por meio de uma captura de tela do console do Eclipse, contendo os resultados dos casos executados e o resumo final.
 
-A ausência do arquivo e as falhas simuladas devem ser documentadas separadamente dos testes executados com arquivos reais. Nenhum resultado deverá ser registrado como concluído sem execução e evidência correspondente.
-
-## 7.3. Critérios de registro dos resultados
-
-Cada caso será classificado conforme o resultado observado e o critério estabelecido:
-
-- **Passou:** o comportamento observado corresponde ao resultado esperado.
-- **Falhou:** o comportamento observado não atende ao resultado esperado ou ocorre uma exceção considerada inadequada pelo teste.
-- **Não concluído:** o teste não chegou a avaliar o comportamento do método, por exemplo, devido a uma falha na preparação.
-- **Pendente:** o caso ainda não foi executado ou não possui evidência suficiente.
-
-Os arquivos de evidência deverão ser armazenados na pasta `evidencias/`, usando nomes que correspondam aos IDs dos testes, como `ct01.png`, `ct05.png` ou `ct14.png`. Os arquivos podem ser capturas do Console ou registros textuais que mostrem as entradas, os resultados observados e as exceções.
-
-
-
-Após a implementação da versão revisada, os casos deverão ser repetidos com os mesmos critérios sempre que aplicável. A comparação deverá considerar os resultados, o tratamento de erros, a validação de entradas, a atualização do estoque e a confiabilidade do registro das movimentações.
+**Arquivo de evidência:** `evidencias/resultado_original.png`
 
 ---
 
