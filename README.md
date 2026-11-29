@@ -9,7 +9,7 @@ A análise tem como objetivo identificar problemas de qualidade, avaliar o fluxo
 
 A revisão considera o código original fornecido para a atividade, registrando os problemas identificados e as possíveis correções. Os resultados dos testes serão documentados conforme sua execução.
 
-
+---
 # 2. Instruções de execução
 
 ---
