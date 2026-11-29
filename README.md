@@ -12,12 +12,16 @@ A revisão considera o código original fornecido para a atividade, registrando 
 ---
 # 2. Instruções de execução
 ---
+
 A classe `EstoqueArquivo` foi desenvolvida em Java e utiliza arquivos de texto para consultar quantidades de produtos e registrar movimentações de saída.
 
-Para executar o código, é necessário ter o Java Development Kit (JDK) instalado e salvar o arquivo `EstoqueArquivo.java` no diretório do projeto.
+Para executar o projeto, é necessário ter o Java Development Kit (JDK) instalado e os arquivos Java organizados nas pastas correspondentes.
 
 **Arquivos utilizados:**
-- `EstoqueArquivo.java`: contém a classe analisada.
+- `EstoqueArquivo.java`: contém a classe original analisada.
+- `EstoqueArquivoRevisado.java`: contém a versão revisada da classe.
+- `TesteEstoqueArquivo.java`: executa os testes do código original.
+- `TesteEstoqueArquivoRevisado.java`: executa os testes do código revisado.
 - `estoque.csv`: armazena os códigos dos produtos e suas respectivas quantidades, separados por ponto e vírgula.
 - `movimentacoes.txt`: recebe os registros das saídas realizadas.
 
@@ -31,16 +35,27 @@ P003;15
 
 Cada linha contém o código de um produto e sua quantidade disponível.
 
-Como a classe não possui um método `main()`, ela precisa ser executada por meio de outra classe ou de um programa de testes que instancie `EstoqueArquivo` e chame seus métodos.
+A classe original `EstoqueArquivo` não possui um método `main()`, por isso seus métodos são executados por meio de uma classe de teste. A classe revisada também é verificada por sua respectiva classe de teste.
 
-Os testes devem utilizar arquivos preparados para cada cenário, registrando os resultados observados e as respectivas evidências.
+Os testes utilizam arquivos preparados para cada cenário, registrando os resultados observados e as respectivas evidências.
+
+### 2.1. Execução dos testes no Eclipse
+
+1. Abra o projeto Java no Eclipse.
+2. Confira se as classes estão no pacote `javaapplication1` e se os arquivos estão organizados nas pastas correspondentes.
+3. Para executar os testes do código original, abra `TesteEstoqueArquivo.java`, clique com o botão direito no arquivo e selecione **Run As → Java Application**.
+4. Para executar os testes do código revisado, repita o procedimento com `TesteEstoqueArquivoRevisado.java`.
+5. Confira no console os resultados de cada caso de teste e o resumo com a quantidade de testes aprovados e reprovados.
+
+Os testes criam os arquivos necessários para simular os cenários. Execute cada classe de teste separadamente e verifique os resultados apresentados no console.
+
+---
+# 3. Análise estática, com referência à planilha
 ---
 
-# 3. análise estática, com referência à planilha
----
-A análise estática foi realizada por meio da inspeção do código-fonte original da classe `EstoqueArquivo`, sem depender da execução do programa.
+A análise estática foi realizada por meio da inspeção do código-fonte original da classe `EstoqueArquivo`, antes das correções e sem depender da execução do programa.
 
-Os problemas identificados foram registrados na planilha de análise estática fornecida para a atividade, na aba correspondente à análise de caixa branca estática.
+Os problemas identificados foram registrados na planilha `PLANO_DE_TESTE.xlsx`, na aba **CAIXA BRANCA (ESTÁTICO)**.
 
 Durante a revisão, foram observados os seguintes pontos:
 
@@ -57,9 +72,8 @@ Esses problemas podem causar falhas durante a leitura de dados, dificultar a man
 As ocorrências, suas classificações, os riscos e as recomendações de correção estão detalhados na planilha de análise estática. As correções e seus efeitos serão apresentados posteriormente neste README.
 
 ---
-
 # 4. Dois grafos e suas convenções
-
+---
 Esta etapa apresenta os grafos de fluxo de controle dos métodos `consultarQuantidade()` e `registrarSaida()` da classe `EstoqueArquivo`.
 
 Os diagramas representam a sequência de execução das instruções, incluindo decisões, repetições, retornos e caminhos relacionados ao tratamento de exceções.
@@ -88,8 +102,8 @@ O método `registrarSaida()` consulta a quantidade disponível e verifica se a q
 Os nós e as arestas de cada grafo serão utilizados para calcular a complexidade ciclomática, identificar caminhos básicos independentes e planejar os casos de teste.
 
 ---
-
 ## 5. Complexidade ciclomática
+---
 
 A complexidade ciclomática foi calculada a partir da quantidade de nós (N) e arestas (E) dos diagramas de fluxo de controle, utilizando a fórmula:
 
@@ -136,9 +150,9 @@ A complexidade ciclomática também pode ser verificada pela contagem das regiõ
 **Convenções aplicadas:** Não há estruturas `switch` no código-base. Nos blocos `try/catch`, foram representados desvios para o bloco `catch` quando operações de entrada ou saída podem lançar `IOException`. As contagens devem corresponder aos nós e às arestas efetivamente representados nos diagramas.
 
 ---
-
 # 6. Caminhos básicos
 ---
+
 Os caminhos básicos independentes foram definidos com base nos grafos de fluxo de controle e na complexidade ciclomática de cada método. Foram considerados os fluxos normais, as decisões, as iterações e os desvios excepcionais previstos nos diagramas.
 
 ## 6.1. Método `consultarQuantidade(String codigo)`
@@ -149,7 +163,7 @@ O método apresenta complexidade ciclomática V(G) = 5. Foram definidos cinco ca
 |---|---|---|
 | CQ-C1 | N1 → N2 → N3 → N4 → N10 → N11 | Arquivo vazio: a leitura não encontra linhas e o método retorna 0. |
 | CQ-C2 | N1 → N2 → N3 → N9 → N10 → N11 | Ocorre `IOException` durante a abertura do arquivo; a exceção é capturada e o método retorna 0. |
-| CQ-C3 | N1 → N2 → N3 → N4 → N9 → N10 → N11 | Ocorre `IOException` durante a leitura; a exceção é capturada e o método retorna a quantidade acumulada até aquele momento. |
+| CQ-C3 | N1 → N2 → N3 → N4 → N9 → N10 → N11 | Ocorre `IOException` durante a leitura; a exceção é capturada e o método retorna o valor de `quantidade` existente naquele momento, que normalmente permanece 0 se o produto ainda não foi encontrado. |
 | CQ-C4 | N1 → N2 → N3 → N4 → N5 → N6 → N4 → N10 → N11 | O arquivo contém uma linha, mas o código procurado não é encontrado; a leitura termina e o método retorna 0. |
 | CQ-C5 | N1 → N2 → N3 → N4 → N5 → N6 → N7 → N8 → N10 → N11 | O código é encontrado, a quantidade é convertida para inteiro e a repetição é interrompida por `break`. |
 
@@ -177,9 +191,11 @@ O método apresenta complexidade ciclomática V(G) = 4. Foram definidos quatro c
 Os caminhos apresentados descrevem o comportamento do código original, sem pressupor correções. Os caminhos excepcionais que dependem de falhas de entrada e saída podem exigir condições específicas ou mecanismos de simulação para serem reproduzidos.
 
 Na seção 7, serão apresentados os casos de teste, os resultados esperados e observados, as evidências disponíveis e as estratégias de simulação adequadas para os caminhos que dependem de condições externas difíceis de induzir.
+
 ---
 # 7. Matriz de casos de teste e resultados
 ---
+
 ## 7.1. Matriz de casos de teste
 
 Os casos de teste foram elaborados para verificar os métodos `consultarQuantidade()` e `registrarSaida()`, abrangendo cenários normais, limites, erros e entradas inválidas.
@@ -190,21 +206,23 @@ A tabela apresenta os identificadores dos testes, os métodos avaliados, os cami
 
 | ID | Método | Caminho(s) coberto(s) | Entrada | Pré-condição | Resultado esperado | Resultado observado | Evidência |
 |---|---|---|---|---|---|---|---|
-| CT01 | `consultarQuantidade()` | Arquivo vazio | Arquivo sem registros | `estoque.csv` vazio | Retornar 0 | Passou | `resultado_original.png` |
-| CT02 | `consultarQuantidade()` | Produto encontrado | Código existente | Produto cadastrado no arquivo | Retornar a quantidade cadastrada | Passou | `resultado_original.png` |
-| CT03 | `consultarQuantidade()` | Busca até a última linha | Código do último produto | Produto na última linha do arquivo | Retornar a quantidade correta | Passou | `resultado_original.png` |
-| CT04 | `consultarQuantidade()` | Produto não encontrado | Código inexistente | Arquivo disponível | Retornar 0 | Passou | `resultado_original.png` |
-| CT05 | `registrarSaida()` | Saída válida | Código existente e quantidade válida | Quantidade solicitada disponível | Registrar a saída e retornar `true` | Passou | `resultado_original.png` |
-| CT06 | `registrarSaida()` | Saída igual ao estoque | Quantidade igual à disponível | Produto cadastrado | Aceitar a saída e retornar `true` | Passou | `resultado_original.png` |
-| CT07 | `registrarSaida()` | Saída maior que o estoque | Quantidade superior à disponível | Produto cadastrado | Recusar a saída e retornar `false` | Passou | `resultado_original.png` |
-| CT08 | `registrarSaida()` | Quantidade zero | Quantidade igual a zero | Produto cadastrado | Recusar a saída | Falhou; a quantidade zero foi aceita | `resultado_original.png` |
-| CT09 | `registrarSaida()` | Quantidade negativa | Quantidade negativa | Produto cadastrado | Recusar a saída | Falhou; a quantidade negativa foi aceita | `resultado_original.png` |
-| CT10 | `consultarQuantidade()` | Código vazio | String vazia | Arquivo disponível | Retornar 0 | Passou; retornou 0, sem comprovar validação específica para código vazio | `resultado_original.png` |
-| CT11 | `consultarQuantidade()` | Código nulo | `null` | Arquivo disponível | Tratar a entrada sem interromper a execução | Passou | `resultado_original.png` |
-| CT12 | `registrarSaida()` | Registro e atualização do estoque | Código existente e saída válida | Produto cadastrado e estoque inicial conhecido | Registrar a saída e atualizar a quantidade em `estoque.csv` | Falhou; a movimentação foi registrada, mas o estoque não foi atualizado | `resultado_original.png` |
-| CT13 | `consultarQuantidade()` | Arquivo ausente | Arquivo removido ou inexistente | Preparação exige remover `estoque.csv` | Tratar a ausência do arquivo | Inconclusivo; não foi possível remover `estoque.csv`, então o método não foi efetivamente testado nesse cenário | `resultado_original.png` |
-| CT14 | `consultarQuantidade()` | Linha CSV malformada | Linha sem a coluna de quantidade | Arquivo contém registro incompleto | Tratar o registro inválido sem interromper a execução | Falhou; ocorreu `ArrayIndexOutOfBoundsException` | `resultado_original.png` |
-| CT15 | `consultarQuantidade()` | Quantidade não numérica | Quantidade `"abc"` | Arquivo contém valor não numérico | Tratar o valor inválido sem interromper a execução | Falhou; ocorreu `NumberFormatException` | `resultado_original.png` |
+| CT01 | `consultarQuantidade()` | `CQ-C1` — Arquivo vazio | Arquivo sem registros | `estoque.csv` vazio | Retornar 0 | Passou | `resultado_original.png` |
+| CT02 | `consultarQuantidade()` | `CQ-C5` — Produto encontrado | Código existente | Produto cadastrado no arquivo | Retornar a quantidade cadastrada | Passou | `resultado_original.png` |
+| CT03 | `consultarQuantidade()` | `CQ-C5` — Busca até a última linha | Código do último produto | Produto na última linha do arquivo | Retornar a quantidade correta | Passou | `resultado_original.png` |
+| CT04 | `consultarQuantidade()` | `CQ-C4` — Produto não encontrado | Código inexistente | Arquivo disponível | Retornar 0 | Passou | `resultado_original.png` |
+| CT05 | `registrarSaida()` | `RS-C2` — Saída válida | Código existente e quantidade válida | Quantidade solicitada disponível | Registrar a saída e retornar `true` | Passou | `resultado_original.png` |
+| CT06 | `registrarSaida()` | `RS-C2` — Saída igual ao estoque | Quantidade igual à disponível | Produto cadastrado | Aceitar a saída e retornar `true` | Passou | `resultado_original.png` |
+| CT07 | `registrarSaida()` | `RS-C1` — Saída maior que o estoque | Quantidade superior à disponível | Produto cadastrado | Recusar a saída e retornar `false` | Passou | `resultado_original.png` |
+| CT08 | `registrarSaida()` | `RS-C2` — Quantidade zero aceita pelo código original | Quantidade igual a zero | Produto cadastrado | Recusar a saída | Falhou; a quantidade zero foi aceita | `resultado_original.png` |
+| CT09 | `registrarSaida()` | `RS-C2` — Quantidade negativa aceita pelo código original | Quantidade negativa | Produto cadastrado | Recusar a saída | Falhou; a quantidade negativa foi aceita | `resultado_original.png` |
+| CT10 | `consultarQuantidade()` | `CQ-C4` — Código vazio | String vazia | Arquivo disponível | Retornar 0 | Passou; retornou 0, sem comprovar validação específica para código vazio | `resultado_original.png` |
+| CT11 | `consultarQuantidade()` | `CQ-C4` — Código nulo | `null` | Arquivo disponível | Tratar a entrada sem interromper a execução | Passou | `resultado_original.png` |
+| CT12 | `registrarSaida()` | `RS-C2` — Saída registrada sem atualização do estoque | Código existente e saída válida | Produto cadastrado e estoque inicial conhecido | Registrar a saída e atualizar a quantidade em `estoque.csv` | Falhou; a movimentação foi registrada, mas o estoque não foi atualizado | `resultado_original.png` |
+| CT13 | `consultarQuantidade()` | Não executado — cenário inconclusivo | Arquivo removido ou inexistente | Preparação exige remover `estoque.csv` | Tratar a ausência do arquivo | Inconclusivo; não foi possível remover `estoque.csv`, então o método não foi efetivamente testado nesse cenário | `resultado_original.png` |
+| CT14 | `consultarQuantidade()` | Teste adicional — linha CSV malformada | Linha sem a coluna de quantidade | Arquivo contém registro incompleto | Tratar o registro inválido sem interromper a execução | Falhou; ocorreu `ArrayIndexOutOfBoundsException` | `resultado_original.png` |
+| CT15 | `consultarQuantidade()` | Teste adicional — quantidade não numérica | Quantidade `"abc"` | Arquivo contém valor não numérico | Tratar o valor inválido sem interromper a execução | Falhou; ocorreu `NumberFormatException` | `resultado_original.png` |
+
+Os identificadores `CQ-C1`, `CQ-C4`, `CQ-C5`, `RS-C1` e `RS-C2` fazem referência aos caminhos básicos descritos na seção 6. CT14 e CT15 são testes adicionais de robustez, pois as exceções de dados inválidos não estão representadas nos caminhos básicos atuais.
 
 ## 7.2. Estratégias de simulação e limitações
 
