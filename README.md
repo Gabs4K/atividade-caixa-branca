@@ -244,6 +244,20 @@ Arquivo de evidência: ![Resultado dos testes do código original](evidencias/re
 
 
 # 9. Limitações
+---
+### 9.1. Estratégias de simulação e test doubles
+
+Alguns caminhos de execução dependem de condições externas difíceis de induzir, principalmente falhas relacionadas ao acesso aos arquivos.
+
+- **Arquivo inexistente ou inacessível:** pode ser simulado usando um arquivo temporário removido antes do teste ou alterando as condições de acesso ao arquivo.
+- **Falhas de leitura e escrita:** podem ser simuladas por meio de uma interface para operações de arquivo e um *mock* que provoque exceções controladas.
+- **Linha CSV malformada:** pode ser reproduzida criando um arquivo de teste com campos ausentes ou incompletos.
+- **Quantidade não numérica:** pode ser testada usando um valor como `"abc"` no campo de quantidade.
+- **Falha na atualização do estoque:** pode ser investigada usando arquivos temporários e comparando o conteúdo antes e depois da operação.
+
+No código original, as operações de arquivo estão diretamente ligadas às regras de negócio, o que dificulta isolar algumas condições. Uma melhoria seria separar o acesso aos arquivos da lógica de consulta e registro de saídas, permitindo substituir as operações reais por *fakes* ou *mocks*.
+
+Essas estratégias tornam os testes mais controlados e ajudam a verificar como o programa reage a situações excepcionais. No caso do CT13, a preparação do cenário falhou porque não foi possível remover `estoque.csv`; portanto, esse comportamento precisa ser testado novamente com uma preparação adequada.
 
 ---
 
