@@ -235,8 +235,7 @@ Os testes demonstram a necessidade de validar as quantidades informadas, tratar 
 
 A execução dos testes do código original foi registrada por meio de uma captura de tela do console do Eclipse, contendo os resultados dos casos executados e o resumo final.
 
-**Arquivo de evidência:** `evidencias/resultado_original.png`
-
+Arquivo de evidência: evidencias/resultado_original.png
 ---
 
 # 8. Correções implementadas e comparação antes/depois
