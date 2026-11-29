@@ -236,28 +236,76 @@ Os testes demonstram a necessidade de validar as quantidades informadas, tratar 
 A execução dos testes do código original foi registrada por meio de uma captura de tela do console do Eclipse, contendo os resultados dos casos executados e o resumo final.
 
 Arquivo de evidência: ![Resultado dos testes do código original](evidencias/resultado_original.png)
----
 
+---
 # 8. Correções implementadas e comparação antes/depois
+---
+## 8.1. Correções implementadas
+
+Na versão revisada da classe `EstoqueArquivo`, foram realizadas alterações para melhorar a validação dos dados, o tratamento de exceções, a confiabilidade das operações e a legibilidade do código.
+
+As principais correções foram:
+
+- **Validação do código do produto:** códigos nulos ou vazios passaram a ser rejeitados por meio de uma validação específica.
+- **Validação da quantidade de saída:** quantidades iguais ou menores que zero passaram a gerar `IllegalArgumentException`.
+- **Validação dos registros CSV:** linhas com estrutura incorreta ou quantidade não numérica passaram a gerar `IOException`, evitando erros de execução não tratados adequadamente.
+- **Tratamento de arquivos:** a leitura e a gravação passaram a utilizar recursos de `java.nio.file`, com tratamento explícito de falhas por exceções.
+- **Atualização do estoque:** a quantidade disponível é atualizada após uma saída válida, impedindo que uma retirada superior ao saldo seja aceita.
+- **Substituição do arquivo:** a atualização utiliza um arquivo temporário e tenta realizar a substituição atômica, com alternativa quando essa operação não é suportada pelo sistema de arquivos.
+- **Documentação:** foram adicionados comentários JavaDoc para descrever a finalidade da classe, os construtores, os métodos, os parâmetros, os retornos e as exceções.
+
+## 8.2. Comparação antes/depois
+
+| Critério | Código original | Código revisado |
+|---|---|---|
+| Validação de entradas | Aceitava quantidades inválidas e códigos inadequados em determinados cenários. | Valida códigos nulos ou vazios e rejeita saídas com quantidade menor ou igual a zero. |
+| Arquivo CSV inválido | Podia provocar exceções de execução, como `ArrayIndexOutOfBoundsException` e `NumberFormatException`. | Valida a estrutura e a quantidade dos registros, convertendo dados inválidos em `IOException`. |
+| Atualização do estoque | A saída registrada não atualizava corretamente a quantidade disponível. | Atualiza o saldo do produto após uma saída válida. |
+| Tratamento de erros | O tratamento de falhas era limitado. | Utiliza exceções explícitas para comunicar problemas de leitura e gravação. |
+| Legibilidade | Possuía validações e operações de arquivo menos organizadas. | Separa validações em métodos auxiliares e utiliza nomes descritivos. |
+| Documentação | Não possuía documentação JavaDoc suficiente. | Possui comentários JavaDoc e documentação HTML gerada. |
+| Testes | A execução original identificou comportamentos inadequados em cenários específicos. | Os 15 casos de teste executados foram aprovados. |
+
+## 8.3. Resultados dos testes após as correções
+
+Após as alterações, foram executados 15 casos de teste na classe `TesteEstoqueArquivoRevisado`.
+
+- Total de testes: 15
+- Aprovados: 15
+- Reprovados: 0
+
+Os testes abrangeram arquivo vazio, produto existente e inexistente, saídas válidas, limites de estoque, quantidades inválidas, códigos nulos ou vazios, arquivo ausente e registros CSV malformados.
+
+Os resultados indicam que o código revisado apresentou o comportamento esperado nos cenários testados. A evidência da execução está disponível na pasta `evidencias/`.
+
+## 8.4. Considerações sobre a revisão
+
+A revisão melhorou a validação das entradas, o tratamento de erros, a organização do código e a documentação. Entretanto, os testes realizados não garantem a ausência de todos os defeitos possíveis.
+
+Também existe uma limitação na operação de saída: o arquivo de estoque é atualizado antes do registro da movimentação. Caso a gravação da movimentação falhe após a atualização do estoque, os arquivos podem ficar inconsistentes. Esse cenário deve ser considerado em futuras melhorias.
+
+A complexidade ciclomática deve ser comparada com os valores calculados para os métodos original e revisado. A melhoria da qualidade não exige necessariamente a redução desse valor, pois validações e tratamentos adicionais podem introduzir novos caminhos de execução.
 
 ---
-
-
 # 9. Limitações
 ---
 ### 9.1. Estratégias de simulação e test doubles
 
 Alguns caminhos de execução dependem de condições externas difíceis de induzir, principalmente falhas relacionadas ao acesso aos arquivos.
 
-- **Arquivo inexistente ou inacessível:** pode ser simulado usando um arquivo temporário removido antes do teste ou alterando as condições de acesso ao arquivo.
+- **Arquivo inexistente ou inacessível:** pode ser simulado removendo o arquivo antes do teste ou configurando um cenário controlado de acesso.
 - **Falhas de leitura e escrita:** podem ser simuladas por meio de uma interface para operações de arquivo e um *mock* que provoque exceções controladas.
 - **Linha CSV malformada:** pode ser reproduzida criando um arquivo de teste com campos ausentes ou incompletos.
 - **Quantidade não numérica:** pode ser testada usando um valor como `"abc"` no campo de quantidade.
 - **Falha na atualização do estoque:** pode ser investigada usando arquivos temporários e comparando o conteúdo antes e depois da operação.
 
-No código original, as operações de arquivo estão diretamente ligadas às regras de negócio, o que dificulta isolar algumas condições. Uma melhoria seria separar o acesso aos arquivos da lógica de consulta e registro de saídas, permitindo substituir as operações reais por *fakes* ou *mocks*.
+No código original, as operações de arquivo estão diretamente ligadas às regras de negócio, o que dificulta isolar algumas condições. Uma melhoria futura seria separar o acesso aos arquivos da lógica de consulta e registro de saídas, permitindo substituir as operações reais por *fakes* ou *mocks*.
 
-Essas estratégias tornam os testes mais controlados e ajudam a verificar como o programa reage a situações excepcionais. No caso do CT13, a preparação do cenário falhou porque não foi possível remover `estoque.csv`; portanto, esse comportamento precisa ser testado novamente com uma preparação adequada.
+Essas estratégias tornam os testes mais controlados e ajudam a verificar como o programa reage a situações excepcionais.
+
+Na execução dos testes do código original, houve um problema de preparação do cenário CT13, pois não foi possível remover `estoque.csv`. Por isso, aquele resultado não deve ser interpretado como uma falha funcional comprovada do método. Na execução revisada, o CT13 foi aprovado, confirmando o comportamento esperado para a ausência do arquivo no cenário testado.
+
+Apesar das melhorias, permanece uma limitação: se a atualização do estoque for concluída e a gravação da movimentação falhar em seguida, os dois arquivos podem ficar inconsistentes. Esse cenário requer testes específicos e uma estratégia de recuperação ou consistência entre as operações.
 
 ---
 
