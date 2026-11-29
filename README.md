@@ -70,7 +70,7 @@ Os diagramas representam a sequência de execução das instruções, incluindo 
 
 O método `consultarQuantidade()` realiza a leitura do arquivo `estoque.csv`, percorre suas linhas e verifica se o código do produto corresponde ao código informado. Quando encontra o produto, converte sua quantidade para inteiro e encerra a repetição. Caso ocorra uma `IOException`, a exceção é capturada pelo bloco `catch`.
 
-![Diagrama de fluxo de consultarQuantidade](diagramas/Diagrama_Fluxo_consultarQuantidade.png)
+![Diagrama de fluxo de consultarQuantidade](diagramas/Diagrama_Fluxo_consultarQuantidade.drawio.png)
 
 ## 4.2. Grafo do método registrarSaida()
 
