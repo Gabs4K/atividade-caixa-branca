@@ -60,8 +60,6 @@ As ocorrências, suas classificações, os riscos e as recomendações de corre�
 
 # 4. Dois grafos e suas convenções
 
-# 4. Dois grafos e suas convenções
-
 Esta etapa apresenta os grafos de fluxo de controle dos métodos `consultarQuantidade()` e `registrarSaida()` da classe `EstoqueArquivo`.
 
 Os diagramas representam a sequência de execução das instruções, incluindo decisões, repetições, retornos e caminhos relacionados ao tratamento de exceções.
