@@ -8,7 +8,7 @@ O código analisado realiza operações de consulta de quantidade de produtos no
 A análise tem como objetivo identificar problemas de qualidade, avaliar o fluxo de controle dos métodos consultarQuantidade() e registrarSaida(), calcular a complexidade ciclomática e planejar casos de teste que contemplem caminhos normais, condições alternativas e situações de erro.
 
 A revisão considera o código original fornecido para a atividade, registrando os problemas identificados e as possíveis correções. Os resultados dos testes serão documentados conforme sua execução.
----
+
 
 # 2. Instruções de execução
 
