@@ -11,14 +11,83 @@ A revisão considera o código original fornecido para a atividade, registrando 
 
 ---
 # 2. Instruções de execução
+---
+A classe `EstoqueArquivo` foi desenvolvida em Java e utiliza arquivos de texto para consultar quantidades de produtos e registrar movimentações de saída.
 
+Para executar o código, é necessário ter o Java Development Kit (JDK) instalado e salvar o arquivo `EstoqueArquivo.java` no diretório do projeto.
+
+**Arquivos utilizados:**
+- `EstoqueArquivo.java`: contém a classe analisada.
+- `estoque.csv`: armazena os códigos dos produtos e suas respectivas quantidades, separados por ponto e vírgula.
+- `movimentacoes.txt`: recebe os registros das saídas realizadas.
+
+**Formato esperado do arquivo `estoque.csv`:**
+
+```text
+P001;10
+P002;20
+P003;15
+```
+
+Cada linha contém o código de um produto e sua quantidade disponível.
+
+Como a classe não possui um método `main()`, ela precisa ser executada por meio de outra classe ou de um programa de testes que instancie `EstoqueArquivo` e chame seus métodos.
+
+Os testes devem utilizar arquivos preparados para cada cenário, registrando os resultados observados e as respectivas evidências.
 ---
 
 # 3. análise estática, com referência à planilha
+---
+A análise estática foi realizada por meio da inspeção do código-fonte original da classe `EstoqueArquivo`, sem depender da execução do programa.
+
+Os problemas identificados foram registrados na planilha de análise estática fornecida para a atividade, na aba correspondente à análise de caixa branca estática.
+
+Durante a revisão, foram observados os seguintes pontos:
+
+- **Documentação:** ausência de documentação individual dos métodos.
+- **Tratamento de exceções:** os blocos `catch` ignoram as exceções capturadas, dificultando a identificação de falhas durante as operações com arquivos.
+- **Manipulação de arquivos:** os objetos utilizados para leitura e escrita não são fechados explicitamente.
+- **Validação dos dados:** o código não verifica se as linhas do arquivo possuem todas as colunas esperadas antes de acessá-las.
+- **Conversão de valores:** a conversão da quantidade para inteiro pode gerar `NumberFormatException` quando o conteúdo não é numérico.
+- **Validação da saída:** o método `registrarSaida()` não impede explicitamente o registro de quantidades iguais a zero ou negativas.
+- **Organização do código:** as operações de acesso aos arquivos e as regras de negócio estão concentradas na mesma classe.
+
+Esses problemas podem causar falhas durante a leitura de dados, dificultar a manutenção e comprometer a confiabilidade das movimentações registradas.
+
+As ocorrências, suas classificações, os riscos e as recomendações de correção estão detalhados na planilha de análise estática. As correções e seus efeitos serão apresentados posteriormente neste README.
 
 ---
 
 # 4. Dois grafos e suas convenções
+
+# 4. Dois grafos e suas convenções
+
+Esta etapa apresenta os grafos de fluxo de controle dos métodos `consultarQuantidade()` e `registrarSaida()` da classe `EstoqueArquivo`.
+
+Os diagramas representam a sequência de execução das instruções, incluindo decisões, repetições, retornos e caminhos relacionados ao tratamento de exceções.
+
+## 4.1. Grafo do método consultarQuantidade()
+
+O método `consultarQuantidade()` realiza a leitura do arquivo `estoque.csv`, percorre suas linhas e verifica se o código do produto corresponde ao código informado. Quando encontra o produto, converte sua quantidade para inteiro e encerra a repetição. Caso ocorra uma `IOException`, a exceção é capturada pelo bloco `catch`.
+
+![Diagrama de fluxo de consultarQuantidade](diagramas/Diagrama_Fluxo_consultarQuantidade.png)
+
+## 4.2. Grafo do método registrarSaida()
+
+O método `registrarSaida()` consulta a quantidade disponível e verifica se a quantidade solicitada pode ser registrada. Quando a condição é verdadeira, tenta escrever a movimentação no arquivo `movimentacoes.txt`. Se a escrita for concluída, retorna `true`; caso a condição seja falsa ou ocorra uma `IOException`, retorna `false`.
+
+![Diagrama de fluxo de registrarSaida](diagramas/Diagrama_Fluxo_registrarSaida.png)
+
+## 4.3. Convenções utilizadas
+
+- **Início e fim:** representam os pontos de entrada e saída do fluxo.
+- **Processamento:** representa a execução de instruções, atribuições, leituras, escritas e retornos.
+- **Decisão:** representa uma condição que direciona o fluxo para caminhos diferentes.
+- **Setas:** indicam a sequência possível de execução das instruções.
+- **SIM e NÃO:** identificam os resultados possíveis das condições.
+- **Tratamento de exceções:** representa o desvio para o bloco `catch` quando ocorre uma `IOException` nas operações de arquivo consideradas nos diagramas.
+
+Os nós e as arestas de cada grafo serão utilizados para calcular a complexidade ciclomática, identificar caminhos básicos independentes e planejar os casos de teste.
 
 ---
 
