@@ -89,7 +89,45 @@ Os nós e as arestas de cada grafo serão utilizados para calcular a complexidad
 
 ---
 
-# 5. Cálculo de V(G) por método
+## 5. Complexidade ciclomática
+
+A complexidade ciclomática foi calculada a partir da quantidade de nós (N) e arestas (E) dos diagramas de fluxo de controle, utilizando a fórmula:
+
+**V(G) = E - N + 2P**
+
+Neste trabalho, P = 1, pois cada diagrama representa um único componente conectado.
+
+### 5.1. Método consultarQuantidade()
+
+- Nós (N): 11
+- Arestas (E): 14
+- Componentes conectados (P): 1
+
+**Cálculo:**
+
+V(G) = 14 - 11 + 2(1)
+
+**V(G) = 5**
+
+O método apresenta complexidade ciclomática igual a 5, indicando cinco caminhos básicos independentes para análise. O fluxo considera a leitura do arquivo, a verificação de linhas, a busca pelo código do produto, a conversão da quantidade e o tratamento de exceções de entrada e saída.
+
+### 5.2. Método registrarSaida()
+
+- Nós (N): 10
+- Arestas (E): 12
+- Componentes conectados (P): 1
+
+**Cálculo:**
+
+V(G) = 12 - 10 + 2(1)
+
+**V(G) = 4**
+
+O método apresenta complexidade ciclomática igual a 4, indicando quatro caminhos básicos independentes para análise. O fluxo considera a comparação entre a quantidade solicitada e a disponível, a gravação da movimentação e o tratamento de exceções de entrada e saída.
+
+### 5.3. Verificação alternativa
+
+A complexidade também pode ser conferida pela contagem das regiões do diagrama de fluxo de controle. O número de regiões deve corresponder ao valor de V(G), desde que os nós e as arestas estejam representados de forma consistente.
 
 ---
 
