@@ -127,7 +127,13 @@ O método apresenta complexidade ciclomática igual a 4, indicando quatro caminh
 
 ### 5.3. Verificação alternativa
 
-A complexidade também pode ser conferida pela contagem das regiões do diagrama de fluxo de controle. O número de regiões deve corresponder ao valor de V(G), desde que os nós e as arestas estejam representados de forma consistente.
+A complexidade ciclomática também pode ser verificada pela contagem das regiões dos grafos planares, incluindo as regiões internas e a região externa, e pela conferência da fórmula V(G) = E - N + 2P.
+
+- **`consultarQuantidade()`:** 5 regiões (4 internas + 1 externa = 5). Pela fórmula: V(G) = 14 - 11 + 2(1) = **5**. O fluxo considera duas decisões explícitas (`while` e `if`) e dois desvios excepcionais previstos no diagrama, relacionados às operações de entrada e saída (`IOException`).
+
+- **`registrarSaida()`:** 4 regiões (3 internas + 1 externa = 4). Pela fórmula: V(G) = 12 - 10 + 2(1) = **4**. O fluxo considera uma decisão explícita (`if`) e dois desvios excepcionais previstos no diagrama, relacionados à abertura e à escrita do arquivo (`IOException`).
+
+**Convenções aplicadas:** Não há estruturas `switch` no código-base. Nos blocos `try/catch`, foram representados desvios para o bloco `catch` quando operações de entrada ou saída podem lançar `IOException`. As contagens devem corresponder aos nós e às arestas efetivamente representados nos diagramas.
 
 ---
 
